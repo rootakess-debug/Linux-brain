@@ -1,0 +1,29 @@
+# Linux Brain — curated graphics driver and stack sources
+# These are official project/vendor starting points, not a complete list
+# of every driver URL on the Internet. Verify compatibility before installing.
+
+[NVIDIA]
+https://www.nvidia.com/Download/index.aspx
+https://github.com/NVIDIA/open-gpu-kernel-modules
+
+[AMD]
+https://www.amd.com/en/support
+https://gitlab.freedesktop.org/mesa/mesa
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/
+
+[INTEL]
+https://www.intel.com/content/www/us/en/download-center/home.html
+https://github.com/intel
+https://gitlab.freedesktop.org/mesa/mesa
+
+[LINUX_KERNEL]
+https://www.kernel.org/
+https://git.kernel.org/
+
+[MESA]
+https://www.mesa3d.org/
+https://gitlab.freedesktop.org/mesa/mesa
+
+[DOCUMENTATION]
+https://docs.kernel.org/gpu/
+https://docs.kernel.org/driver-api/
