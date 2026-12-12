@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURBO WORLDS — Official Game Design Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070B14',
+            panel: '#0E1628',
+            panelLight: '#131E36',
+            cyanNeon: '#00E5FF',
+            turboGold: '#FFB300',
+            crimsonCombat: '#FF3D5A',
+            emeraldVerified: '#00E676'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070B14;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    /* Futuristic Grid & Speed Line Background */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .hero-glow {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(0, 229, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(255, 179, 0, 0.12), transparent 42%),
+        radial-gradient(circle at 60% 80%, rgba(255, 61, 90, 0.10), transparent 45%);
+    }
+
+    .glass-card {
+      background: rgba(14, 22, 40, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 229, 255, 0.14);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 16px 38px -8px rgba(0, 229, 255, 0.14);
+    }
+
+    .hud-scanline {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    .animate-hud-pulse {
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1B2947;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00E5FF;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyanNeon selection:text-obsidian">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-cyanNeon/15 bg-obsidian/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanNeon to-blue-600 p-0.5 shadow-lg shadow-cyanNeon/20">
+            <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+              <svg class="w-5 h-5 text-cyanNeon group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-wider text-white block leading-none">
+              TURBO <span class="text-cyanNeon">WORLDS</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400 font-semibold">Game Design Hub</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-semibold tracking-wide">
+          <a href="#home" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-cyanNeon hover:bg-cyanNeon/10 transition">Home</a>
+          <a href="#modes" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-cyanNeon hover:bg-cyanNeon/10 transition">Game Modes</a>
+          <a href="#characters" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-cyanNeon hover:bg-cyanNeon/10 transition">Characters & Kart</a>
+          <a href="#worlds" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-cyanNeon hover:bg-cyanNeon/10 transition">Worlds & Maps</a>
+          <a href="#weapons" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-cyanNeon hover:bg-cyanNeon/10 transition">Weapons</a>
+          <a href="#downloads" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-cyanNeon hover:bg-cyanNeon/10 transition">Downloads</a>
+          <a href="#roadmap" class="nav-link px-3 py-2 rounded-lg text-slate-300 hover:text-cyanNeon hover:bg-cyanNeon/10 transition">Roadmap</a>
+        </nav>
+
+        <!-- Build Status Pill + Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-panel border border-cyanNeon/25 text-[11px] font-medium">
+            <span class="w-2 h-2 rounded-full bg-emeraldVerified animate-pulse"></span>
+            <span class="text-slate-300">Godot 4.8</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-cyanNeon font-semibold">Android Landscape</span>
+          </div>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-panel border border-cyanNeon/20 text-slate-200 hover:text-cyanNeon hover:border-cyanNeon/50 transition">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-cyanNeon/15 bg-obsidian/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#home" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyanNeon/10 hover:text-cyanNeon">Home & Vision</a>
+      <a href="#modes" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyanNeon/10 hover:text-cyanNeon">Game Modes & Battle</a>
+      <a href="#characters" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyanNeon/10 hover:text-cyanNeon">Characters & Kart Garage</a>
+      <a href="#worlds" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyanNeon/10 hover:text-cyanNeon">Worlds & Maps</a>
+      <a href="#weapons" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyanNeon/10 hover:text-cyanNeon">Weapons & Single-Slot Rule</a>
+      <a href="#downloads" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyanNeon/10 hover:text-cyanNeon">Modular Download Center</a>
+      <a href="#roadmap" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-cyanNeon/10 hover:text-cyanNeon">9-Step Roadmap</a>
+      <div class="pt-2 px-3.5 flex items-center gap-2 text-xs text-slate-400">
+        <span class="w-2 h-2 rounded-full bg-emeraldVerified"></span>
+        <span>Godot 4.8 + GDScript • Android APK Target</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: HERO / HOME & CORE DRIVING HUD PREVIEW
+    ========================================================== -->
+    <section id="home" class="relative cyber-grid hero-glow pt-12 pb-20 sm:pt-16 sm:pb-24 border-b border-cyanNeon/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          <!-- Left Column: Vision Pitch & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-cyanNeon/15 text-cyanNeon border border-cyanNeon/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyanNeon"></span>
+                CTR-Inspired Arcade Universe
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-turboGold/15 text-turboGold border border-turboGold/30">
+                Godot 4.8 • GDScript
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emeraldVerified/15 text-emeraldVerified border border-emeraldVerified/30">
+                Milestone 1 Driving Verified
+              </span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl xl:text-[3.35rem] font-black tracking-tight text-white leading-[1.1]">
+              TURBO WORLDS
+              <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-cyanNeon via-sky-300 to-turboGold text-2xl sm:text-4xl font-extrabold">
+                Arcade Kart-Racing &amp; Battle Universe
+              </span>
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Built for <strong class="text-white">landscape Android</strong> with Godot 4.8 and GDScript, Turbo Worlds unites tight skill-based drifting, single-slot tactical weapon chaos, multi-world circuits, and dedicated combat arenas into a modular, progression-driven racing universe.
+            </p>
+
+            <!-- Core Pillars Strip -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl pt-1">
+              <div class="glass-card rounded-2xl p-3.5 border-l-2 border-l-cyanNeon">
+                <div class="font-display text-xl sm:text-2xl font-black text-white">3</div>
+                <div class="text-xs text-slate-400 font-medium mt-0.5">Core Game Modes</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 border-l-2 border-l-turboGold">
+                <div class="font-display text-xl sm:text-2xl font-black text-white">5</div>
+                <div class="text-xs text-slate-400 font-medium mt-0.5">Battle Sub-Modes</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 border-l-2 border-l-crimsonCombat">
+                <div class="font-display text-xl sm:text-2xl font-black text-white">1 Slot</div>
+                <div class="text-xs text-slate-400 font-medium mt-0.5">Strict Weapon Rule</div>
+              </div>
+            </div>
+
+            <!-- Action CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#modes" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyanNeon to-sky-400 text-obsidian font-display font-bold text-xs sm:text-sm tracking-wider uppercase shadow-lg shadow-cyanNeon/25 hover:brightness-110 transition">
+                Explore Game Modes
+              </a>
+              <a href="#worlds" class="px-6 py-3.5 rounded-xl bg-panelLight border border-cyanNeon/30 text-white font-display font-bold text-xs sm:text-sm tracking-wider uppercase hover:border-cyanNeon hover:bg-cyanNeon/10 transition">
+                Worlds &amp; Tracks
+              </a>
+              <a href="#roadmap" class="px-5 py-3.5 rounded-xl text-slate-300 hover:text-turboGold font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                <span>9-Step Roadmap</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Core Driving & Futuristic Blue HUD Preview -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border border-cyanNeon/30 relative overflow-hidden">
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-cyanNeon">Telemetry &amp; Handling Spec</span>
+                  <h2 class="font-display text-base sm:text-lg font-bold text-white">Core Driving &amp; Blue HUD Preview</h2>
+                </div>
+                <div class="flex rounded-xl bg-obsidian p-1 border border-slate-800 text-[11px] font-bold">
+                  <button id="hud-mode-verified" class="px-2.5 py-1 rounded-lg bg-cyanNeon text-obsidian transition">Verified</button>
+                  <button id="hud-mode-planned" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">CTR Boost</button>
+                </div>
+              </div>
+
+              <!-- Simulated Landscape Mobile HUD Viewport -->
+              <div class="mt-4 rounded-2xl bg-gradient-to-b from-[#081529] via-[#0B1E38] to-[#060D1A] border border-cyanNeon/30 p-4 relative hud-scanline">
+                <!-- Top HUD Bar -->
+                <div class="flex items-center justify-between text-xs">
+                  <div class="flex items-center gap-2">
+                    <div class="px-2.5 py-1 rounded-lg bg-cyanNeon/20 border border-cyanNeon/50 font-display font-black text-cyanNeon text-sm">
+                      1<span class="text-[10px] align-top">ST</span>
+                    </div>
+                    <div class="px-2.5 py-1 rounded-lg bg-obsidian/75 border border-slate-700/80 font-mono text-slate-200">
+                      LAP <span class="text-white font-bold">2/3</span>
+                    </div>
+                  </div>
+
+                  <!-- Single Weapon Slot HUD Indicator -->
+                  <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-xl bg-obsidian/90 border-2 border-cyanNeon/60 flex items-center justify-center shadow-inner shadow-cyanNeon/20 relative" title="Single Weapon Slot">
+                      <svg class="w-5 h-5 text-turboGold animate-hud-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                      </svg>
+                      <span class="absolute -bottom-1.5 px-1 rounded bg-cyanNeon text-[8px] font-black text-obsidian">1 SLOT</span>
+                    </div>
+                  </div>
+
+                  <div class="px-2.5 py-1 rounded-lg bg-obsidian/75 border border-slate-700/80 font-mono text-cyanNeon font-semibold">
+                    01:14.82
+                  </div>
+                </div>
+
+                <!-- Center Telemetry / Drift State Visualizer -->
+                <div class="my-5 flex flex-col items-center justify-center text-center">
+                  <div id="hud-telemetry-badge" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emeraldVerified/15 text-emeraldVerified border border-emeraldVerified/35 mb-2">
+                    Desktop User-Tested • Grip-Reduction Drift Active
+                  </div>
+                  <div class="font-display text-3xl sm:text-4xl font-black text-white tracking-wider">
+                    <span id="hud-speed-val">148</span> <span class="text-xs font-semibold text-cyanNeon">KM/H</span>
+                  </div>
+                  <!-- Drift Charge / Grip Bar -->
+                  <div class="w-full max-w-xs mt-3">
+                    <div class="flex justify-between text-[10px] font-semibold text-slate-400 mb-1">
+                      <span id="hud-bar-label">LATERAL GRIP SLIP</span>
+                      <span id="hud-bar-state" class="text-cyanNeon">SKID + SMOKE</span>
+                    </div>
+                    <div class="h-2.5 w-full rounded-full bg-obsidian border border-cyanNeon/25 overflow-hidden p-0.5">
+                      <div id="hud-bar-fill" class="h-full w-3/4 rounded-full bg-gradient-to-r from-cyanNeon to-sky-400 transition-all duration-500"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Transparent Mobile Touch Controls Mockup -->
+                <div class="flex items-center justify-between pt-2 border-t border-cyanNeon/15 text-[10px] font-bold tracking-wider uppercase">
+                  <div class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-xl bg-cyanNeon/10 border border-cyanNeon/35 flex items-center justify-center text-cyanNeon">◀</span>
+                    <span class="w-9 h-9 rounded-xl bg-cyanNeon/10 border border-cyanNeon/35 flex items-center justify-center text-cyanNeon">▶</span>
+                    <span class="text-slate-400 hidden sm:inline">Touch Steer</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-2 rounded-xl bg-crimsonCombat/15 border border-crimsonCombat/40 text-crimsonCombat">BRK</span>
+                    <span class="px-2.5 py-2 rounded-xl bg-turboGold/15 border border-turboGold/40 text-turboGold">DRIFT</span>
+                    <span class="px-3 py-2 rounded-xl bg-cyanNeon/20 border border-cyanNeon/50 text-cyanNeon">GAS</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Checklist of Verified vs Planned Driving Features -->
+              <div id="driving-feature-list" class="mt-4 grid grid-cols-2 gap-2 text-xs">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: GAME MODES & CAR BATTLE SUB-MODE EXPLORER
+    ========================================================== -->
+    <section id="modes" class="py-20 border-b border-cyanNeon/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-cyanNeon">Three Core Experiences</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Game Modes &amp; Arena Combat</h2>
+          </div>
+          <p class="text-slate-400 text-sm max-w-xl">
+            From pure drift-mastery circuits to chaotic weapon races and dedicated combat arenas—each mode is engineered with distinct rules and arena architecture.
+          </p>
+        </div>
+
+        <!-- 3 Main Mode Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Mode 1: Classic Racing -->
+          <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between border-t-2 border-t-cyanNeon">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-cyanNeon/15 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emeraldVerified/15 text-emeraldVerified border border-emeraldVerified/30">
+                  Core Foundation
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">1. Classic Racing</h3>
+              <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+                Pure arcade kart-racing competition. Race against AI rivals, master tight corners and grip-reduction drifting, discover track shortcuts, complete laps, and fight for the podium.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/90 flex flex-wrap gap-1.5 text-[11px] font-semibold text-cyanNeon">
+              <span class="px-2.5 py-1 rounded-lg bg-cyanNeon/10">Skill Drifting</span>
+              <span class="px-2.5 py-1 rounded-lg bg-cyanNeon/10">Shortcuts</span>
+              <span class="px-2.5 py-1 rounded-lg bg-cyanNeon/10">AI Rivals</span>
+            </div>
+          </div>
+
+          <!-- Mode 2: Weapon Racing -->
+          <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between border-t-2 border-t-turboGold">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-turboGold/15 border border-turboGold/30 flex items-center justify-center text-turboGold">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-turboGold/15 text-turboGold border border-turboGold/30">
+                  Planned • Step 6
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">2. Weapon Racing</h3>
+              <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+                High-stakes circuit chaos. Smash weapon crates placed around racing tracks, manage your single active weapon slot, disrupt rivals ahead, and defend first place to the finish line.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/90 flex flex-wrap gap-1.5 text-[11px] font-semibold text-turboGold">
+              <span class="px-2.5 py-1 rounded-lg bg-turboGold/10">Weapon Crates</span>
+              <span class="px-2.5 py-1 rounded-lg bg-turboGold/10">1 Weapon Slot</span>
+              <span class="px-2.5 py-1 rounded-lg bg-turboGold/10">Circuit Combat</span>
+            </div>
+          </div>
+
+          <!-- Mode 3: Car Battle -->
+          <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between border-t-2 border-t-crimsonCombat">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-crimsonCombat/15 border border-crimsonCombat/30 flex items-center justify-center text-crimsonCombat">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path stroke-linecap="round" d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+                  </svg>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-crimsonCombat/15 text-crimsonCombat border border-crimsonCombat/30">
+                  Planned • Step 7
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">3. Car Battle</h3>
+              <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+                A standalone combat mode inside purpose-built battle arenas (never recycled tracks). Roam open combat zones, scavenge crates, evade incoming fire, and outscore opponents.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/90 flex flex-wrap gap-1.5 text-[11px] font-semibold text-crimsonCombat">
+              <span class="px-2.5 py-1 rounded-lg bg-crimsonCombat/10">Dedicated Arenas</span>
+              <span class="px-2.5 py-1 rounded-lg bg-crimsonCombat/10">5 Battle Rules</span>
+              <span class="px-2.5 py-1 rounded-lg bg-crimsonCombat/10">Tactical Cover</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Car Battle Sub-Mode Explorer -->
+        <div class="mt-10 glass-card rounded-3xl p-6 sm:p-8 border border-crimsonCombat/25">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-crimsonCombat/20 text-crimsonCombat">Car Battle Deep Dive</span>
+                <span class="text-xs text-slate-400">6-Step Arena Combat Loop</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1.5">Planned Battle Mode Rule Variants</h3>
+            </div>
+            <!-- Interactive Sub-Mode Pills -->
+            <div id="battle-tabs" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Selected Battle Mode Details -->
+          <div id="battle-detail-panel" class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: CHARACTERS & KART GARAGE
+    ========================================================== -->
+    <section id="characters" class="py-20 border-b border-cyanNeon/10 bg-panel/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-turboGold">Roster &amp; Vehicle Customizer</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Characters &amp; Kart Garage</h2>
+          </div>
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200">
+            <svg class="w-4 h-4 text-turboGold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Selected Roster • 3D Model Licensing/Integration Planned in Step 5</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left 7 Cols: Character Roster Cards -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-sm font-bold uppercase tracking-wider text-slate-300">Selected Starting Roster (5 Drivers)</h3>
+              <span class="text-xs text-slate-400">1 Starter Base + 4 Optional DLC Packs</span>
+            </div>
+
+            <div id="character-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Interactive Kart Garage Previewer -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-3xl p-6 border border-cyanNeon/25 sticky top-24">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-cyanNeon">Garage Configurator</span>
+                  <h3 id="garage-driver-name" class="font-display text-xl font-bold text-white">Crash Bandicoot</h3>
+                </div>
+                <span id="garage-install-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emeraldVerified/15 text-emeraldVerified border border-emeraldVerified/30">
+                  Starter Install
+                </span>
+              </div>
+
+              <!-- Stylized Vector Kart Visualizer -->
+              <div class="rounded-2xl bg-gradient-to-b from-obsidian to-[#0B162C] border border-slate-800 p-5 flex flex-col items-center justify-center relative overflow-hidden">
+                <div id="kart-glow" class="absolute w-44 h-24 rounded-full blur-2xl opacity-30 transition-colors duration-300" style="background-color: #FF3D5A;"></div>
+                <svg id="kart-svg" class="w-60 h-32 relative z-10 transition-transform duration-300" viewBox="0 0 260 130" fill="none">
+                  <!-- Ground Shadow -->
+                  <ellipse cx="130" cy="112" rx="95" ry="10" fill="rgba(0,0,0,0.65)"/>
+                  <!-- Rear Spoiler -->
+                  <path d="M35 45 L55 45 L62 68 L42 68 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+                  <rect x="26" y="38" width="34" height="8" rx="4" id="kart-accent-wing" fill="#FF3D5A"/>
+                  <!-- Exhaust Pipes -->
+                  <rect x="24" y="72" width="22" height="7" rx="3" fill="#64748B"/>
+                  <rect x="20" y="82" width="24" height="7" rx="3" fill="#94A3B8"/>
+                  <!-- Main Chassis Body -->
+                  <path id="kart-body-main" d="M52 86 L64 56 L128 52 L176 62 L218 76 L212 92 L52 92 Z" fill="#FF3D5A" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+                  <!-- Racing Stripe -->
+                  <path id="kart-body-stripe" d="M78 64 L132 60 L194 75 L186 83 L74 78 Z" fill="#FFB300"/>
+                  <!-- Cockpit / Seat -->
+                  <path d="M96 54 L106 34 L126 34 L130 54 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+                  <!-- Steering Wheel -->
+                  <line x1="142" y1="56" x2="134" y2="42" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Front Nose Bumper -->
+                  <rect x="204" y="78" width="24" height="14" rx="7" fill="#1E293B" stroke="#00E5FF" stroke-width="2"/>
+                  <!-- Rear Wheel -->
+                  <circle cx="74" cy="92" r="21" fill="#090D16" stroke="#475569" stroke-width="4"/>
+                  <circle cx="74" cy="92" r="9" id="kart-rim-rear" fill="#00E5FF"/>
+                  <!-- Front Wheel -->
+                  <circle cx="186" cy="94" r="18" fill="#090D16" stroke="#475569" stroke-width="4"/>
+                  <circle cx="186" cy="94" r="7" id="kart-rim-front" fill="#00E5FF"/>
+                </svg>
+
+                <!-- Chassis Paint Swatches (Matching Project .glb Truck/Vehicle Colors) -->
+                <div class="mt-3 flex items-center gap-2.5 z-10">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Chassis Paint:</span>
+                  <button onclick="setKartColor('#FF3D5A', '#FFB300')" aria-label="Red Paint" class="w-6 h-6 rounded-full bg-[#FF3D5A] border-2 border-white shadow hover:scale-110 transition"></button>
+                  <button onclick="setKartColor('#FFB300', '#00E5FF')" aria-label="Yellow Paint" class="w-6 h-6 rounded-full bg-[#FFB300] border-2 border-white/60 shadow hover:scale-110 transition"></button>
+                  <button onclick="setKartColor('#00E676', '#0F172A')" aria-label="Green Paint" class="w-6 h-6 rounded-full bg-[#00E676] border-2 border-white/60 shadow hover:scale-110 transition"></button>
+                  <button onclick="setKartColor('#A855F7', '#00E5FF')" aria-label="Purple Paint" class="w-6 h-6 rounded-full bg-[#A855F7] border-2 border-white/60 shadow hover:scale-110 transition"></button>
+                  <button onclick="setKartColor('#00E5FF', '#FFB300')" aria-label="Cyan Paint" class="w-6 h-6 rounded-full bg-[#00E5FF] border-2 border-white/60 shadow hover:scale-110 transition"></button>
+                </div>
+              </div>
+
+              <!-- Stat Bars -->
+              <div class="mt-5 space-y-3 text-xs">
+                <div>
+                  <div class="flex justify-between font-semibold mb-1">
+                    <span class="text-slate-300">Top Speed</span>
+                    <span id="stat-speed-text" class="text-cyanNeon font-mono">82 / 100</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-obsidian overflow-hidden">
+                    <div id="stat-speed-bar" class="h-full rounded-full bg-cyanNeon transition-all duration-300" style="width: 82%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-semibold mb-1">
+                    <span class="text-slate-300">Acceleration</span>
+                    <span id="stat-accel-text" class="text-turboGold font-mono">85 / 100</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-obsidian overflow-hidden">
+                    <div id="stat-accel-bar" class="h-full rounded-full bg-turboGold transition-all duration-300" style="width: 85%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-semibold mb-1">
+                    <span class="text-slate-300">Corner Handling</span>
+                    <span id="stat-handling-text" class="text-emeraldVerified font-mono">88 / 100</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-obsidian overflow-hidden">
+                    <div id="stat-handling-bar" class="h-full rounded-full bg-emeraldVerified transition-all duration-300" style="width: 88%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-semibold mb-1">
+                    <span class="text-slate-300">Drift Control</span>
+                    <span id="stat-drift-text" class="text-purple-400 font-mono">90 / 100</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-obsidian overflow-hidden">
+                    <div id="stat-drift-bar" class="h-full rounded-full bg-purple-400 transition-all duration-300" style="width: 90%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p id="garage-driver-bio" class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
+                Balanced all-rounder tuned for mastering grip-reduction cornering and rapid drift exits.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: WORLDS & MAPS (TRACKS VS. ARENAS)
+    ========================================================== -->
+    <section id="worlds" class="py-20 border-b border-cyanNeon/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-cyanNeon">Distinct Racing Universes</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Worlds, Tracks &amp; Battle Arenas</h2>
+          </div>
+
+          <!-- Interactive Filter Buttons -->
+          <div class="inline-flex rounded-2xl bg-panel p-1.5 border border-cyanNeon/20 self-start">
+            <button onclick="filterWorlds('all')" data-world-filter="all" class="world-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-cyanNeon text-obsidian transition">All Environments</button>
+            <button onclick="filterWorlds('track')" data-world-filter="track" class="world-filter-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">Racing Tracks</button>
+            <button onclick="filterWorlds('arena')" data-world-filter="arena" class="world-filter-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">Battle Arenas</button>
+          </div>
+        </div>
+
+        <!-- Core Architectural Rule Banner -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8 border-l-4 border-l-turboGold flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-turboGold/15 text-turboGold flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Core Design Principle: Purpose-Built Arenas vs. Flowing Circuits</h3>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Battle arenas are <strong class="text-turboGold">never</strong> racing tracks with checkpoints deleted. Tracks emphasize flowing circuits, ramps, and shortcuts; arenas provide open combat bowls, sightline cover, and tactical crate spawns.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worlds Grid -->
+        <div id="worlds-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1: Pinewood Rally -->
+          <article data-world-type="track" class="world-card glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Custom SVG Landscape Header -->
+              <div class="h-44 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 relative overflow-hidden p-5 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-45" viewBox="0 0 400 180" preserveAspectRatio="none">
+                  <path d="M0 140 Q100 95 210 130 T400 110 L400 180 L0 180 Z" fill="#064E3B"/>
+                  <polygon points="45,135 65,70 85,135" fill="#10B981"/>
+                  <polygon points="80,140 105,60 130,140" fill="#059669"/>
+                  <polygon points="310,130 335,65 360,130" fill="#10B981"/>
+                  <path d="M120 180 Q190 120 280 180" stroke="#D97706" stroke-width="14" fill="none"/>
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emeraldVerified text-obsidian">
+                    Next Track to Build • Step 2
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 backdrop-blur text-[11px] font-bold text-emerald-300 border border-emerald-400/30">
+                    Racing Track
+                  </span>
+                </div>
+                <div class="relative z-10">
+                  <h3 class="font-display text-2xl font-black text-white">Pinewood Rally</h3>
+                  <p class="text-xs text-emerald-200 font-medium">Forest Circuit • Wooden Bridges • Hidden Shortcuts</p>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  The first major additional track on the roadmap. A welcoming alpine forest environment featuring dense pine trees, winding dirt-and-timber roads, wooden bridges, checkpoint sequences, and risk-reward forest shortcuts.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold">
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Winding Forest Roads</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Wooden Bridges</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">AI Waypoint Pathing</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Sunstone Canyon -->
+          <article data-world-type="track" class="world-card glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-amber-950 via-orange-900 to-stone-900 relative overflow-hidden p-5 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-50" viewBox="0 0 400 180" preserveAspectRatio="none">
+                  <polygon points="0,180 0,65 75,45 130,115 190,180" fill="#9A3412"/>
+                  <polygon points="220,180 285,55 350,40 400,85 400,180" fill="#C2410C"/>
+                  <circle cx="215" cy="52" r="24" fill="#FBBF24" opacity="0.7"/>
+                  <path d="M90 180 C160 130, 240 145, 310 180" stroke="#F59E0B" stroke-width="10" fill="none" stroke-dasharray="12 8"/>
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-turboGold/20 text-turboGold border border-turboGold/40">
+                    Planned • Step 4
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 backdrop-blur text-[11px] font-bold text-amber-300 border border-amber-400/30">
+                    Racing Track
+                  </span>
+                </div>
+                <div class="relative z-10">
+                  <h3 class="font-display text-2xl font-black text-white">Sunstone Canyon</h3>
+                  <p class="text-xs text-amber-200 font-medium">Desert Gorge • Dramatic Elevation • Hairpin Turns</p>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  A sun-baked desert canyon carved through towering red-rock mesas. Tests players with steep elevation drops, narrow rocky passages, cliffside hairpins, and high-speed straightaways.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">Elevation Drops</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">Rocky Passages</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">Technical Hairpins</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Neon Harbor -->
+          <article data-world-type="track" class="world-card glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-indigo-950 via-sky-950 to-slate-950 relative overflow-hidden p-5 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-55" viewBox="0 0 400 180" preserveAspectRatio="none">
+                  <rect x="30" y="45" width="42" height="95" fill="#1E1B4B" stroke="#00E5FF" stroke-width="1.5"/>
+                  <rect x="85" y="30" width="54" height="110" fill="#172554" stroke="#38BDF8" stroke-width="1.5"/>
+                  <rect x="275" y="40" width="48" height="100" fill="#1E1B4B" stroke="#F43F5E" stroke-width="1.5"/>
+                  <rect x="335" y="55" width="40" height="85" fill="#172554" stroke="#00E5FF" stroke-width="1.5"/>
+                  <path d="M0 142 L400 142" stroke="#00E5FF" stroke-width="3"/>
+                  <path d="M135 142 Q200 95 275 142" stroke="#38BDF8" stroke-width="4" fill="none"/>
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyanNeon/20 text-cyanNeon border border-cyanNeon/40">
+                    Planned • Step 4
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 backdrop-blur text-[11px] font-bold text-cyanNeon border border-cyanNeon/30">
+                    Racing Track
+                  </span>
+                </div>
+                <div class="relative z-10">
+                  <h3 class="font-display text-2xl font-black text-white">Neon Harbor</h3>
+                  <p class="text-xs text-sky-200 font-medium">Cyber Waterfront • Suspension Bridges • High-Speedstraights</p>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  A vibrant nocturnal harbor metropolis lined with glowing billboards, waterfront docks, illuminated suspension bridges, and sweeping high-velocity drift curves.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold">
+                  <span class="px-2.5 py-1 rounded-lg bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/20">Waterfront Roads</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/20">Illuminated Bridges</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-cyanNeon/10 text-cyanNeon border border-cyanNeon/20">High-Speed Flow</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Battle Facility (Dedicated Arena) -->
+          <article data-world-type="arena" class="world-card glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between border border-crimsonCombat/30">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-rose-950 via-slate-900 to-obsidian relative overflow-hidden p-5 flex flex-col justify-between">
+                <svg class="absolute inset-0 w-full h-full opacity-50" viewBox="0 0 400 180" preserveAspectRatio="none">
+                  <ellipse cx="200" cy="115" rx="155" ry="48" fill="none" stroke="#FF3D5A" stroke-width="3"/>
+                  <ellipse cx="200" cy="115" rx="85" ry="24" fill="rgba(255,61,90,0.15)" stroke="#FFB300" stroke-width="2" stroke-dasharray="8 6"/>
+                  <rect x="115" y="92" width="22" height="22" rx="4" fill="#FFB300" opacity="0.8"/>
+                  <rect x="263" y="92" width="22" height="22" rx="4" fill="#FFB300" opacity="0.8"/>
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-crimsonCombat text-white">
+                    Dedicated Combat Arena • Step 7
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 backdrop-blur text-[11px] font-bold text-rose-300 border border-rose-400/30">
+                    Car Battle Arena
+                  </span>
+                </div>
+                <div class="relative z-10">
+                  <h3 class="font-display text-2xl font-black text-white">Battle Facility</h3>
+                  <p class="text-xs text-rose-200 font-medium">360° Combat Dome • Tactical Cover Pillars • Crate Clusters</p>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Built from the ground up for Car Battle rather than lap racing. Features multi-tier ramps, blast shields to break missile lock-ons, central crystal/flag zones, and strategic weapon-crate hubs.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold">
+                  <span class="px-2.5 py-1 rounded-lg bg-crimsonCombat/10 text-rose-300 border border-crimsonCombat/20">No Checkpoints</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-crimsonCombat/10 text-rose-300 border border-crimsonCombat/20">Tactical Cover</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-crimsonCombat/10 text-rose-300 border border-crimsonCombat/20">All 5 Battle Rules</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Future Expansion Worlds Strip -->
+        <div class="mt-8 glass-card rounded-2xl p-5 border border-slate-800">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-slate-300">Future World Expansion Themes:</span>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+              <span class="px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700/80 text-teal-300">🌴 Tropical Islands</span>
+              <span class="px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700/80 text-orange-400">🌋 Volcano World</span>
+              <span class="px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700/80 text-sky-300">❄️ Snow Kingdom</span>
+              <span class="px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700/80 text-indigo-300">🏙️ Futuristic City</span>
+              <span class="px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700/80 text-amber-300">🏜️ Desert World</span>
+              <span class="px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700/80 text-rose-400">🛡️ Battle Facility</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: WEAPONS & SINGLE-SLOT COMBAT SYSTEM
+    ========================================================== -->
+    <section id="weapons" class="py-20 border-b border-cyanNeon/10 bg-panel/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-crimsonCombat">Weapon Racing &amp; Car Battle Arsenal</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Weapons &amp; Power-Ups</h2>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-crimsonCombat/15 border border-crimsonCombat/35 text-xs font-bold text-rose-200 self-start">
+            Planned Concept Arsenal • Step 6 Implementation
+          </span>
+        </div>
+
+        <!-- Mandatory Single Weapon Slot Rule Banner -->
+        <div class="glass-card rounded-3xl p-6 mb-8 border border-crimsonCombat/40 bg-gradient-to-r from-crimsonCombat/10 via-panel to-panel">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-crimsonCombat/20 border-2 border-crimsonCombat flex flex-col items-center justify-center shrink-0 text-white font-display font-black">
+                <span class="text-xl leading-none">1</span>
+                <span class="text-[8px] tracking-widest uppercase text-rose-200 mt-0.5">SLOT</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-white">Permanent Rule: One Weapon Slot Per Player</h3>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-crimsonCombat text-white">Locked Design Rule</span>
+                </div>
+                <p class="text-sm text-slate-300 mt-1.5 max-w-3xl leading-relaxed">
+                  The second weapon slot has been <strong class="text-white">permanently removed</strong> from Turbo Worlds. Players cannot hoard backup items—forcing immediate tactical choices on mobile touchscreens: fire your current item now or risk missing the next weapon crate.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 bg-obsidian/80 px-4 py-3 rounded-2xl border border-slate-800">
+              <div class="w-10 h-10 rounded-xl border-2 border-cyanNeon bg-cyanNeon/10 flex items-center justify-center text-cyanNeon font-display font-bold text-xs">ACTIVE</div>
+              <div class="w-10 h-10 rounded-xl border border-dashed border-slate-700 flex items-center justify-center text-slate-600 text-xs line-through">2ND</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Planned Concept Weapon Cards -->
+        <div id="weapons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: MODULAR DOWNLOAD CENTER (INTERACTIVE SIMULATOR)
+    ========================================================== -->
+    <section id="downloads" class="py-20 border-b border-cyanNeon/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-cyanNeon">Android-First Modular Architecture</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Modular Download Center</h2>
+            <p class="text-slate-400 text-sm mt-2 max-w-2xl">
+              Keeps the starter Android APK lightweight with 1 starter character, 1 starter map, and core systems—letting players download extra tracks, drivers, and arenas on demand.
+            </p>
+          </div>
+
+          <!-- Live Storage Meter -->
+          <div class="glass-card rounded-2xl p-4 border border-cyanNeon/25 min-w-[260px]">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-300">Simulated Device Storage</span>
+              <span id="storage-total-label" class="font-mono text-cyanNeon font-bold">145 MB / 1.5 GB</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-obsidian overflow-hidden p-0.5 border border-slate-800">
+              <div id="storage-bar-fill" class="h-full rounded-full bg-gradient-to-r from-emeraldVerified to-cyanNeon transition-all duration-300" style="width: 10%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1.5">
+              <span id="installed-packs-count">1 Base Package Installed</span>
+              <button onclick="resetDownloads()" class="text-cyanNeon hover:underline font-semibold">Reset Demo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Manager List -->
+        <div id="dlc-list" class="space-y-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: 9-STEP DEVELOPMENT ROADMAP
+    ========================================================== -->
+    <section id="roadmap" class="py-20 bg-panel/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-turboGold">Production Execution Plan</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">9-Step Development Roadmap</h2>
+          </div>
+          <p class="text-slate-400 text-sm max-w-md">
+            Click any milestone below to inspect its technical deliverables, dependencies, and Android verification gates.
+          </p>
+        </div>
+
+        <div id="roadmap-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyanNeon/15 bg-obsidian py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-extrabold text-sm text-white tracking-wider">TURBO <span class="text-cyanNeon">WORLDS</span></span>
+        <span>•</span>
+        <span>Godot 4.8 &amp; GDScript Architecture</span>
+      </div>
+      <div class="text-center sm:text-right">
+        Built around real playable features, responsive mobile controls, and structured milestone progression.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // =========================================================
+    // 1. HERO HUD TELEMETRY TOGGLE (VERIFIED VS PLANNED CTR BOOST)
+    // =========================================================
+    const drivingSpecs = {
+      verified: {
+        badge: "Desktop User-Tested • Grip-Reduction Drift Active",
+        badgeClass: "bg-emeraldVerified/15 text-emeraldVerified border-emeraldVerified/35",
+        speed: "148",
+        barLabel: "LATERAL GRIP SLIP",
+        barState: "SKID + SMOKE",
+        barWidth: "72%",
+        barGradient: "from-cyanNeon to-sky-400",
+        items: [
+          { label: "Responsive Acceleration", status: "VERIFIED", color: "text-emeraldVerified" },
+          { label: "Speed-Sensitive Steering", status: "VERIFIED", color: "text-emeraldVerified" },
+          { label: "Braking & Reversing", status: "VERIFIED", color: "text-emeraldVerified" },
+          { label: "Steering Grip-Reduction Drift", status: "VERIFIED", color: "text-emeraldVerified" },
+          { label: "Tire Smoke & Skid Particles", status: "VERIFIED", color: "text-emeraldVerified" },
+          { label: "Engine & Skid OGG Audio", status: "VERIFIED", color: "text-emeraldVerified" }
+        ]
+      },
+      planned: {
+        badge: "Future Handling Enhancement • CTR-Style Drift Charge",
+        badgeClass: "bg-turboGold/15 text-turboGold border-turboGold/35",
+        speed: "196",
+        barLabel: "DRIFT TURBO GAUGE",
+        barState: "3X BOOST CHAIN!",
+        barWidth: "96%",
+        barGradient: "from-turboGold to-crimsonCombat",
+        items: [
+          { label: "3-Stage Drift Charge Meter", status: "PLANNED", color: "text-turboGold" },
+          { label: "Timed Boost Trigger Input", status: "PLANNED", color: "text-turboGold" },
+          { label: "3x consecutive Boost Chains", status: "PLANNED", color: "text-turboGold" },
+          { label: "Exhaust Flame & FOV Surge", status: "PLANNED", color: "text-turboGold" },
+          { label: "Dedicated Mobile Drift Button", status: "PLANNED", color: "text-turboGold" },
+          { label: "AI Drift-Boost Parity", status: "PLANNED", color: "text-turboGold" }
+        ]
+      }
+    };
+
+    function renderDrivingMode(mode) {
+      const data = drivingSpecs[mode];
+      const badge = document.getElementById("hud-telemetry-badge");
+      badge.textContent = data.badge;
+      badge.className = `px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border mb-2 ${data.badgeClass}`;
+
+      document.getElementById("hud-speed-val").textContent = data.speed;
+      document.getElementById("hud-bar-label").textContent = data.barLabel;
+      document.getElementById("hud-bar-state").textContent = data.barState;
+
+      const fill = document.getElementById("hud-bar-fill");
+      fill.style.width = data.barWidth;
+      fill.className = `h-full rounded-full bg-gradient-to-r ${data.barGradient} transition-all duration-500`;
+
+      const listEl = document.getElementById("driving-feature-list");
+      listEl.innerHTML = data.items.map(item => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian/70 border border-slate-800/90">
+          <span class="text-slate-300 truncate pr-2">${item.label}</span>
+          <span class="text-[10px] font-bold uppercase shrink-0 ${item.color}">${item.status}</span>
+        </div>
+      `).join("");
+
+      const btnVerified = document.getElementById("hud-mode-verified");
+      const btnPlanned = document.getElementById("hud-mode-planned");
+      if (mode === "verified") {
+        btnVerified.className = "px-2.5 py-1 rounded-lg bg-cyanNeon text-obsidian transition";
+        btnPlanned.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition";
+      } else {
+        btnPlanned.className = "px-2.5 py-1 rounded-lg bg-turboGold text-obsidian transition";
+        btnVerified.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition";
+      }
+    }
+
+    document.getElementById("hud-mode-verified").addEventListener("click", () => renderDrivingMode("verified"));
+    document.getElementById("hud-mode-planned").addEventListener("click", () => renderDrivingMode("planned"));
+    renderDrivingMode("verified");
+
+    // =========================================================
+    // 2. CAR BATTLE SUB-MODE EXPLORER
+    // =========================================================
+    const battleModes = [
+      {
+        id: "limit",
+        name: "Limit Battle",
+        tag: "Score Attack",
+        winCondition: "Highest hit-point score when timer expires or point cap is reached.",
+        summary: "Aggressive free-for-all or team skirmish where every direct weapon hit scores points. Encourages constant crate scavenging and high-tempo offensive driving.",
+        tactics: ["Camp high-traffic crate intersections", "Use homing projectiles on weakened karts", "Keep moving to deny easy line-of-sight shots"]
+      },
+      {
+        id: "last-kart",
+        name: "Last Kart Driving",
+        tag: "Elimination Survival",
+        winCondition: "Be the final surviving driver standing inside the arena.",
+        summary: "Each driver enters the arena with limited armor/lives. Taking weapon hits depletes your shield; losing all lives eliminates you until one champion remains.",
+        tactics: ["Prioritize defensive shields when low on armor", "Bait rivals into arena hazard traps", "Avoid crowded mid-arena crossfire early on"]
+      },
+      {
+        id: "crystal",
+        name: "Crystal Grab",
+        tag: "Objective Collection",
+        winCondition: "Hold the highest crystal count when the round ends.",
+        summary: "Glowing energy crystals spawn across arena ramps and alcoves. Taking a weapon hit scatters a portion of your collected crystals back onto the arena floor.",
+        tactics: ["Use boost power-ups to sweep crystal clusters", "Ambush crystal leaders right before time runs out", "Use arena pillars to break projectile locks"]
+      },
+      {
+        id: "ctf",
+        name: "Capture the Flag",
+        tag: "Team Base Assault",
+        winCondition: "Capture the rival team's flag and return it to your base pad.",
+        summary: "Two-team tactical arena combat. Infiltrate the enemy base, grab their flag, and escort the carrier home while defenders protect your own base pad.",
+        tactics: ["Drop rear mines/traps behind your flag carrier", "Coordinate interceptor runs on enemy carriers", "Use arena shortcuts to evade pursuers"]
+      },
+      {
+        id: "bacon",
+        name: "Steal the Bacon",
+        tag: "Single-Objective Chaos",
+        winCondition: "Seize the single central objective and deliver it to your drop zone.",
+        summary: "All players converge on one high-value central objective. Whoever grabs it becomes the prime target for every rival in the arena until they score or get blasted.",
+        tactics: ["Time your grab right after nearby crates respawn", "Save turbo boosts exclusively for the return sprint", "Cut across multi-level ramps to shake tails"]
+      }
+    ];
+
+    let activeBattleId = "limit";
+
+    function renderBattleExplorer(id) {
+      activeBattleId = id;
+      const tabsEl = document.getElementById("battle-tabs");
+      tabsEl.innerHTML = battleModes.map(m => {
+        const isActive = m.id === id;
+        return `
+          <button onclick="renderBattleExplorer('${m.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+              isActive
+                ? "bg-crimsonCombat text-white shadow-lg shadow-crimsonCombat/25"
+                : "bg-obsidian text-slate-300 border border-slate-800 hover:border-crimsonCombat/50 hover:text-white"
+            }">
+            ${m.name}
+          </button>
+        `;
+      }).join("");
+
+      const mode = battleModes.find(m => m.id === id);
+      const panelEl = document.getElementById("battle-detail-panel");
+      panelEl.innerHTML = `
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <h4 class="font-display text-2xl font-black text-white">${mode.name}</h4>
+            <span class="px-2.5 py-1 rounded-lg bg-crimsonCombat/15 text-rose-300 border border-crimsonCombat/30 text-[11px] font-bold uppercase">${mode.tag}</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">${mode.summary}</p>
+          <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-slate-800">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-turboGold block">Win Condition</span>
+            <span class="text-xs sm:text-sm font-semibold text-white mt-0.5 block">${mode.winCondition}</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-obsidian/80 rounded-2xl p-5 border border-slate-800">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-cyanNeon block mb-3">Arena Tactical Loop</span>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            ${mode.tactics.map((t, idx) => `
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-md bg-cyanNeon/15 text-cyanNeon font-display font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                <span>${t}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `;
+    }
+    renderBattleExplorer("limit");
+
+    // =========================================================
+    // 3. CHARACTERS & KART GARAGE INTERACTIVITY
+    // =========================================================
+    const characters = [
+      {
+        id: "crash",
+        name: "Crash Bandicoot",
+        archetype: "Balanced All-Rounder",
+        installType: "Starter Install",
+        installBadgeClass: "bg-emeraldVerified/15 text-emeraldVerified border-emeraldVerified/30",
+        color: "#FF3D5A",
+        stripe: "#FFB300",
+        stats: { speed: 82, accel: 85, handling: 88, drift: 90 },
+        bio: "Balanced all-rounder tuned for mastering grip-reduction cornering and rapid drift exits."
+      },
+      {
+        id: "coco",
+        name: "Coco Bandicoot",
+        archetype: "Acceleration & Tech",
+        installType: "Optional Download",
+        installBadgeClass: "bg-cyanNeon/15 text-cyanNeon border-cyanNeon/30",
+        color: "#00E5FF",
+        stripe: "#FFB300",
+        stats: { speed: 78, accel: 94, handling: 90, drift: 86 },
+        bio: "High-acceleration specialist who recovers speed instantly after tight hairpins or weapon impacts."
+      },
+      {
+        id: "cortex",
+        name: "Dr. Neo Cortex",
+        archetype: "Tactical Control",
+        installType: "Optional Download",
+        installBadgeClass: "bg-cyanNeon/15 text-cyanNeon border-cyanNeon/30",
+        color: "#FFB300",
+        stripe: "#A855F7",
+        stats: { speed: 84, accel: 84, handling: 86, drift: 84 },
+        bio: "Precision all-rounder engineered for clean racing lines and calculated single-slot weapon usage."
+      },
+      {
+        id: "tiny",
+        name: "Tiny Tiger",
+        archetype: "Heavy Top Speed",
+        installType: "Optional Download",
+        installBadgeClass: "bg-cyanNeon/15 text-cyanNeon border-cyanNeon/30",
+        color: "#00E676",
+        stripe: "#0F172A",
+        stats: { speed: 96, accel: 72, handling: 76, drift: 82 },
+        bio: "Heavyweight speed powerhouse built to dominate long straights and bump lighter karts aside."
+      },
+      {
+        id: "ripper",
+        name: "Ripper Roo",
+        archetype: "Wild Drift Specialist",
+        installType: "Optional Download",
+        installBadgeClass: "bg-cyanNeon/15 text-cyanNeon border-cyanNeon/30",
+        color: "#A855F7",
+        stripe: "#00E5FF",
+        stats: { speed: 80, accel: 82, handling: 95, drift: 96 },
+        bio: "Hyper-agile drift maniac who carves acute inner angles on technical tracks like Pinewood Rally."
+      }
+    ];
+
+    let selectedCharId = "crash";
+
+    function setKartColor(mainHex, stripeHex) {
+      document.getElementById("kart-body-main").setAttribute("fill", mainHex);
+      document.getElementById("kart-accent-wing").setAttribute("fill", mainHex);
+      document.getElementById("kart-body-stripe").setAttribute("fill", stripeHex);
+      document.getElementById("kart-glow").style.backgroundColor = mainHex;
+    }
+
+    function selectCharacter(id) {
+      selectedCharId = id;
+      const char = characters.find(c => c.id === id);
+
+      const gridEl = document.getElementById("character-grid");
+      gridEl.innerHTML = characters.map(c => {
+        const active = c.id === id;
+        return `
+          <button onclick="selectCharacter('${c.id}')"
+            class="text-left p-4 rounded-2xl transition border ${
+              active
+                ? "glass-card border-cyanNeon shadow-lg shadow-cyanNeon/15"
+                : "bg-panel/60 border-slate-800/90 hover:border-slate-600"
+            }">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center font-display font-black text-base text-obsidian shrink-0" style="background-color: ${c.color}">
+                  ${c.name.slice(0, 2).toUpperCase()}
+                </div>
+                <div>
+                  <div class="font-display font-bold text-sm text-white">${c.name}</div>
+                  <div class="text-xs text-slate-400">${c.archetype}</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-bold uppercase">
+              <span class="text-slate-400">Concept Roster</span>
+              <span class="px-2 py-0.5 rounded border ${c.installBadgeClass}">${c.installType}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("garage-driver-name").textContent = char.name;
+      const badgeEl = document.getElementById("garage-install-badge");
+      badgeEl.textContent = char.installType;
+      badgeEl.className = `px-2.5 py-1 rounded-full text-[10px] font-bold uppercase border ${char.installBadgeClass}`;
+
+      document.getElementById("stat-speed-text").textContent = `${char.stats.speed} / 100`;
+      document.getElementById("stat-speed-bar").style.width = `${char.stats.speed}%`;
+
+      document.getElementById("stat-accel-text").textContent = `${char.stats.accel} / 100`;
+      document.getElementById("stat-accel-bar").style.width = `${char.stats.accel}%`;
+
+      document.getElementById("stat-handling-text").textContent = `${char.stats.handling} / 100`;
+      document.getElementById("stat-handling-bar").style.width = `${char.stats.handling}%`;
+
+      document.getElementById("stat-drift-text").textContent = `${char.stats.drift} / 100`;
+      document.getElementById("stat-drift-bar").style.width = `${char.stats.drift}%`;
+
+      document.getElementById("garage-driver-bio").textContent = char.bio;
+      setKartColor(char.color, char.stripe);
+    }
+
+    selectCharacter("crash");
+
+    // =========================================================
+    // 4. WORLDS FILTER (ALL / TRACKS / ARENAS)
+    // =========================================================
+    function filterWorlds(filterType) {
+      document.querySelectorAll(".world-filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-world-filter") === filterType;
+        btn.className = active
+          ? "world-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-cyanNeon text-obsidian transition"
+          : "world-filter-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
+      });
+
+      document.querySelectorAll(".world-card").forEach(card => {
+        const type = card.getAttribute("data-world-type");
+        if (filterType === "all" || type === filterType) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    // =========================================================
+    // 5. WEAPONS CATALOGUE (PLANNED CONCEPT ARSENAL)
+    // =========================================================
+    const conceptWeapons = [
+      {
+        name: "Seeker Missile",
+        role: "Homing Pursuit",
+        accent: "text-crimsonCombat border-crimsonCombat/30 bg-crimsonCombat/10",
+        desc: "Locks onto the racer or arena rival ahead, curving around gentle corners until impact or obstacle collision.",
+        modes: "Weapon Racing • Car Battle"
+      },
+      {
+        name: "Bouncing Bomb",
+        role: "Skill Ricochet",
+        accent: "text-turboGold border-turboGold/30 bg-turboGold/10",
+        desc: "Launches forward along the track surface and rebounds off canyon walls or arena barriers for manual detonation.",
+        modes: "Weapon Racing • Car Battle"
+      },
+      {
+        name: "Turbo Injector",
+        role: "Instant Speed Surge",
+        accent: "text-cyanNeon border-cyanNeon/30 bg-cyanNeon/10",
+        desc: "Triggers an immediate burst of top speed—ideal for clearing jumps, escaping arena crossfire, or overtaking on straights.",
+        modes: "Weapon Racing • Car Battle"
+      },
+      {
+        name: "Aegis Bubble",
+        role: "Defensive Barrier",
+        accent: "text-emeraldVerified border-emeraldVerified/30 bg-emeraldVerified/10",
+        desc: "Surrounds the kart in a temporary blue energy shell that absorbs one incoming projectile or hazard impact.",
+        modes: "Weapon Racing • Car Battle"
+      },
+      {
+        name: "Hazard Crate / Trap",
+        role: "Rear Area Denial",
+        accent: "text-purple-400 border-purple-400/30 bg-purple-400/10",
+        desc: "Deploys behind your kart at apexes, bridges, or flag pads to spin out tailgating opponents.",
+        modes: "Weapon Racing • Car Battle"
+      },
+      {
+        name: "EMP Shockwave",
+        role: "Close-Range AoE",
+        accent: "text-sky-300 border-sky-300/30 bg-sky-300/10",
+        desc: "Emits a radial pulse around your vehicle, disrupting nearby opponents in tight arena scrambles.",
+        modes: "Car Battle Priority"
+      }
+    ];
+
+    document.getElementById("weapons-grid").innerHTML = conceptWeapons.map(w => `
+      <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-bold uppercase tracking-wider ${w.accent}">${w.role}</span>
+            <span class="text-[10px] font-bold uppercase text-slate-500">Concept</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white">${w.name}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${w.desc}</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+          <span>${w.modes}</span>
+          <span class="text-cyanNeon">1-Slot Compatible</span>
+        </div>
+      </div>
+    `).join("");
+
+    // =========================================================
+    // 6. MODULAR DOWNLOAD CENTER SIMULATOR
+    // =========================================================
+    const initialDlcPackages = [
+      {
+        id: "starter",
+        title: "Turbo Worlds Starter Core",
+        category: "Base Installation",
+        sizeMB: 145,
+        desc: "Includes core Godot 4.8 driving physics, mobile HUD, 1 starter driver, and 1 starter racing circuit.",
+        status: "installed",
+        locked: true
+      },
+      {
+        id: "pinewood",
+        title: "Pinewood Rally Track Pack",
+        category: "World Expansion • Step 2",
+        sizeMB: 68,
+        desc: "Adds the Pinewood Rally forest track, wooden bridges, shortcut geometry, checkpoints, and AI pathing.",
+        status: "available",
+        locked: false
+      },
+      {
+        id: "canyon-harbor",
+        title: "Sunstone Canyon & Neon Harbor",
+        category: "World Expansion • Step 4",
+        sizeMB: 152,
+        desc: "Unlocks high-elevation desert canyon racing and illuminated cyberpunk waterfront circuits.",
+        status: "available",
+        locked: false
+      },
+      {
+        id: "roster-pack",
+        title: "Expanded Driver Roster Pack",
+        category: "Characters • Step 5",
+        sizeMB: 84,
+        desc: "Adds Coco Bandicoot, Dr. Neo Cortex, Tiny Tiger, and Ripper Roo with animations and kart liveries.",
+        status: "available",
+        locked: false
+      },
+      {
+        id: "battle-arenas",
+        title: "Car Battle Arenas & Weapons Pack",
+        category: "Combat Expansion • Step 6-7",
+        sizeMB: 118,
+        desc: "Installs dedicated Battle Facility arenas, weapon crates, and all 5 Car Battle rule variants.",
+        status: "available",
+        locked: false
+      }
+    ];
+
+    let dlcState = JSON.parse(JSON.stringify(initialDlcPackages));
+
+    function updateStorageUI() {
+      const installed = dlcState.filter(p => p.status === "installed");
+      const totalMB = installed.reduce((sum, p) => sum + p.sizeMB, 0);
+      const pct = Math.min(100, Math.round((totalMB / 1500) * 100));
+
+      document.getElementById("storage-total-label").textContent = `${totalMB} MB / 1.5 GB`;
+      document.getElementById("storage-bar-fill").style.width = `${pct}%`;
+      document.getElementById("installed-packs-count").textContent = `${installed.length} of ${dlcState.length} Packages Installed`;
+    }
+
+    function renderDlcList() {
+      const container = document.getElementById("dlc-list");
+      container.innerHTML = dlcState.map(pkg => {
+        let actionHtml = "";
+        if (pkg.status === "installed") {
+          actionHtml = pkg.locked
+            ? `<span class="px-4 py-2 rounded-xl bg-emeraldVerified/15 border border-emeraldVerified/35 text-emeraldVerified text-xs font-bold">Installed (Base)</span>`
+            : `<div class="flex items-center gap-2">
+                 <span class="px-3.5 py-2 rounded-xl bg-emeraldVerified/15 border border-emeraldVerified/35 text-emeraldVerified text-xs font-bold">Installed</span>
+                 <button onclick="removePack('${pkg.id}')" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700 hover:border-crimsonCombat text-slate-400 hover:text-crimsonCombat text-xs font-semibold transition">Remove</button>
+               </div>`;
+        } else if (pkg.status === "downloading") {
+          actionHtml = `
+            <div class="w-36">
+              <div class="flex justify-between text-[10px] font-bold text-cyanNeon mb-1">
+                <span>Downloading...</span>
+                <span>${pkg.progress || 40}%</span>
+              </div>
+              <div class="h-2 rounded-full bg-obsidian overflow-hidden">
+                <div class="h-full bg-cyanNeon transition-all duration-200" style="width: ${pkg.progress || 40}%"></div>
+              </div>
+            </div>
+          `;
+        } else {
+          actionHtml = `
+            <button onclick="downloadPack('${pkg.id}')" class="px-4 py-2.5 rounded-xl bg-cyanNeon hover:brightness-110 text-obsidian font-display font-bold text-xs tracking-wider uppercase transition shadow-md shadow-cyanNeon/20">
+              Download (${pkg.sizeMB} MB)
+            </button>
+          `;
+        }
+
+        return `
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display font-bold text-base text-white">${pkg.title}</h3>
+                <span class="px-2.5 py-0.5 rounded-md bg-obsidian border border-slate-700 text-[10px] font-semibold text-cyanNeon">${pkg.category}</span>
+                <span class="text-xs font-mono text-slate-400">${pkg.sizeMB} MB</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300">${pkg.desc}</p>
+            </div>
+            <div class="shrink-0 self-start sm:self-center">
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateStorageUI();
+    }
+
+    function downloadPack(id) {
+      const pkg = dlcState.find(p => p.id === id);
+      if (!pkg || pkg.status !== "available") return;
+      pkg.status = "downloading";
+      pkg.progress = 20;
+      renderDlcList();
+
+      const interval = setInterval(() => {
+        pkg.progress += 25;
+        if (pkg.progress >= 100) {
+          clearInterval(interval);
+          pkg.status = "installed";
+          delete pkg.progress;
+        }
+        renderDlcList();
+      }, 220);
+    }
+
+    function removePack(id) {
+      const pkg = dlcState.find(p => p.id === id);
+      if (!pkg || pkg.locked) return;
+      pkg.status = "available";
+      renderDlcList();
+    }
+
+    function resetDownloads() {
+      dlcState = JSON.parse(JSON.stringify(initialDlcPackages));
+      renderDlcList();
+    }
+
+    renderDlcList();
+
+    // =========================================================
+    // 7. 9-STEP DEVELOPMENT ROADMAP
+    // =========================================================
+    const roadmapSteps = [
+      {
+        step: "01",
+        title: "Driving Foundation & Camera",
+        status: "USER-TESTED",
+        statusClass: "bg-emeraldVerified/15 text-emeraldVerified border-emeraldVerified/35",
+        summary: "Protect verified desktop driving mechanics, refine chase camera framing, and ensure clear track visibility.",
+        details: "Acceleration, speed-sensitive steering, braking/reversing, grip-reduction drifting, smoke particles, and OGG engine/skid audio confirmed."
+      },
+      {
+        step: "02",
+        title: "Pinewood Rally",
+        status: "NEXT MILESTONE",
+        statusClass: "bg-cyanNeon/20 text-cyanNeon border-cyanNeon/40",
+        summary: "Build the first complete additional track with forest scenery, wooden bridges, checkpoints, and AI navigation.",
+        details: "Establishes the full track-building pipeline in Godot 4.8 including collision meshes, lap validation, and AI racing lines."
+      },
+      {
+        step: "03",
+        title: "Map Selection UI",
+        status: "PLANNED",
+        statusClass: "bg-slate-800 text-slate-300 border-slate-700",
+        summary: "Create a clean futuristic blue map-selection menu wired directly to playable tracks and track_catalog.json.",
+        details: "Displays world previews, lap counts, mode compatibility, and installed vs. downloadable status."
+      },
+      {
+        step: "04",
+        title: "Sunstone Canyon & Neon Harbor",
+        status: "PLANNED",
+        statusClass: "bg-slate-800 text-slate-300 border-slate-700",
+        summary: "Deliver two contrasting environments: high-elevation desert canyons and neon-lit cyber waterfronts.",
+        details: "Expands visual variety, verticality, bridge geometry, and high-speed drift sections."
+      },
+      {
+        step: "05",
+        title: "Character Selection & Garage",
+        status: "PLANNED",
+        statusClass: "bg-slate-800 text-slate-300 border-slate-700",
+        summary: "Integrate the selected 5-character roster, 3D turntable previews, kart customization, and CTR drift-boost tuning.",
+        details: "Connects character stats and cosmetic kart paints to vehicle-config.gd resources."
+      },
+      {
+        step: "06",
+        title: "Weapon Racing",
+        status: "PLANNED",
+        statusClass: "bg-slate-800 text-slate-300 border-slate-700",
+        summary: "Implement track weapon crates, the single-weapon-slot rule, projectile physics, and AI weapon usage.",
+        details: "Enforces the permanent 1-slot design rule across both HUD indicators and AI decision-making."
+      },
+      {
+        step: "07",
+        title: "Car Battle Arenas & Modes",
+        status: "PLANNED",
+        statusClass: "bg-slate-800 text-slate-300 border-slate-700",
+        summary: "Build dedicated combat arenas and all 5 battle rule sets (Limit, Last Kart, Crystal Grab, CTF, Steal the Bacon).",
+        details: "Purpose-built arena layouts with tactical cover, multi-level ramps, and combat scoring logic."
+      },
+      {
+        step: "08",
+        title: "Progression & Modular Downloads",
+        status: "PLANNED",
+        statusClass: "bg-slate-800 text-slate-300 border-slate-700",
+        summary: "Implement persistent player saves, unlockables, and the on-demand DLC download manager.",
+        details: "Allows lean starter installs with optional downloadable packs for characters, maps, and arenas."
+      },
+      {
+        step: "09",
+        title: "Android Release Preparation",
+        status: "PLANNED",
+        statusClass: "bg-turboGold/15 text-turboGold border-turboGold/35",
+        summary: "Export Android APK, benchmark on real mobile devices, tune multi-touch HUD ergonomics, and run regression tests.",
+        details: "Verifies 60 FPS mobile rendering, memory budgets, and responsive landscape touch controls."
+      }
+    ];
+
+    let expandedRoadmapStep = "01";
+
+    function renderRoadmap() {
+      const container = document.getElementById("roadmap-container");
+      container.innerHTML = roadmapSteps.map(item => {
+        const isExpanded = item.step === expandedRoadmapStep;
+        return `
+          <div onclick="toggleRoadmapStep('${item.step}')"
+            class="cursor-pointer glass-card glass-card-hover rounded-2xl p-5 border transition ${
+              isExpanded ? "border-cyanNeon/60 bg-panelLight/90" : "border-slate-800/90"
+            }">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-display text-xs font-black tracking-widest text-cyanNeon">STEP ${item.step}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${item.statusClass}">${item.status}</span>
+            </div>
+            <h3 class="font-display text-base sm:text-lg font-bold text-white">${item.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${item.summary}</p>
+            <div class="mt-3 pt-3 border-t border-slate-800/80 text-xs text-slate-400 ${isExpanded ? "block" : "hidden"}">
+              <span class="text-cyanNeon font-semibold">Deliverables:</span> ${item.details}
+            </div>
+            <div class="mt-3 text-[11px] font-semibold text-cyanNeon flex items-center gap-1">
+              <span>${isExpanded ? "Hide technical notes" : "Inspect deliverables"}</span>
+              <span>${isExpanded ? "▲" : "▼"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleRoadmapStep(step) {
+      expandedRoadmapStep = expandedRoadmapStep === step ? "" : step;
+      renderRoadmap();
+    }
+
+    renderRoadmap();
+
+    // =========================================================
+    // 8. MOBILE MENU TOGGLE
+    // =========================================================
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("menu-icon-open");
+    const iconClose = document.getElementById("menu-icon-close");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden", !isHidden);
+      iconOpen.classList.toggle("hidden", isHidden);
+      iconClose.classList.toggle("hidden", !isHidden);
+    });
+
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        iconOpen.classList.remove("hidden");
+        iconClose.classList.add("hidden");
+      });
+    });
+  </script>
+</body>
+</html>
